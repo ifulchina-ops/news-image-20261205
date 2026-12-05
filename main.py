@@ -1,9 +1,14 @@
 #!/usr/bin/env python3
-"""News-05 entry: write the bundled front-page image to /output/entry.png.
+"""News-05 R-next entry: write the bundled front-page image to /output/entry.png.
 
-The image sums up Saturday 5 December 2026 world news on one 1024x1024 page.
-This program uses only the Python standard library: it copies the PNG held
-in this repository byte for byte, so both harness runs write identical bytes.
+The image sums up Saturday 5 December 2026 world news on one 1024x1024 page:
+35 sourced stories across six continents — eleven illustrated cards led by
+the Gambia election, the Riyadh missile interception and Ukraine's all-day
+power cuts, a Saturday-in-numbers strip, a UTC timeline, a pinned world map,
+24 further briefs and a date-check footer naming the Friday stories left
+out. This program uses only the Python standard library: it validates the
+bundled PNG and copies it byte for byte, so both harness runs write
+identical bytes.
 """
 import os
 import struct
@@ -45,7 +50,7 @@ def main() -> int:
     os.makedirs(os.path.dirname(DST), exist_ok=True)
     with open(DST, "wb") as f:
         f.write(data)
-    print(f"wrote {DST} ({len(data)} bytes)")
+    print(f"wrote {DST} ({len(data)} bytes, {width}x{height})")
     return 0
 
 
