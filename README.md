@@ -5,18 +5,20 @@
 [![reward](https://make.fun/badge/news-image-20261205/ifulchina-ops/news-image-20261205/reward.svg)](https://make.fun/bounty/news-image-20261205?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261205)
 
 One 1024×1024 front page summing up Saturday 5 December 2026 world news:
-35 sourced stories across six continents. Eleven illustrated cards lead
-with Gambians voting as Barrow seeks a third term, a Houthi missile downed
-over Riyadh at 00:29 UTC, and Ukraine enforcing all-day power cuts — then
-the Fort Hood execution set for 1 p.m. CST, hostages at Pakistan's Reko
-Diq mine, Bitcoin crashing to $42,000, SpiceJet's six-day halt, the 24th
-Doha Forum, Sydney's 40°C fire bans, Bolivia's day-six strike and the
-González–Machado rally at Coromoto. A Saturday-in-numbers strip, a UTC
-timeline, a pinned world map and 24 further briefs complete the page, and
-a date-check footer names the Friday stories deliberately left out (US
-payrolls, the Papua toll, the Sarov blast, the Mauritania boat toll).
-Every item is dated Saturday 5 December 2026 in some time zone; the
-overnight F-16 rescue is labelled as such.
+36 sourced stories across six continents. Round 3 is the outcomes
+edition — the round-2 page went to press before Saturday resolved, so
+this page reports results: Barrow ahead 30,384–17,359 in the first
+eight IEC sheets as Gambia's count runs overnight; Nidal Hasan
+executed by firing squad at Fort Hood (pronounced dead 19:17 UTC,
+first US military execution since 1961); Chelsea's 3–0 rout of 10-man
+Liverpool; Isack Hadjar's maiden F1 pole in Abu Dhabi (1:23.956).
+The Riyadh missile interception, Ukraine's all-day power cuts, the
+Reko Diq mine attack, Bitcoin's crash to $42,000, SpiceJet's halt,
+Sydney's 40°C fire bans and Bolivia's day-six strike complete the
+eleven illustrated cards, with a Saturday-in-numbers strip, a UTC
+timeline, a pinned world map, 25 further briefs and a date-check
+footer naming the non-Saturday stories deliberately left out. Every
+item is dated Saturday 5 December 2026 in some time zone.
 
 ## Run
 
@@ -25,14 +27,17 @@ python3 main.py
 ```
 
 `main.py` uses only the Python standard library. It validates the bundled
-`entry.png` (PNG magic bytes, ≤1 MiB, ≤1024×1024 via the IHDR header) and
-copies it byte for byte to `/output/entry.png`, so both harness runs write
-identical bytes (SHA-256 `7fc93a7a0467883b72701ad3ae3154ef7dbbc2e2d1de9c750f82bf33f4ef5c`,
-239,903 bytes).
+`entry.png` (PNG magic bytes, ≤1 MiB, ≤1024×1024 via the IHDR header,
+IEND present) and copies it byte for byte to `/output/entry.png`, so
+both harness runs write identical bytes (SHA-256
+`9baa38608be26316def7274806cb4d9fb31c5931a88b0643a056e8a1e8405dd7`,
+216,900 bytes). `render_r3.py` is the Pillow render script that
+produced the image, kept for provenance; the grader runs only
+`main.py`.
 
 ## Layout
 
 - Masthead + UTC timeline + Saturday-in-numbers strip
-- Three illustrated leads with why-it-matters lines and source badges
-- Eight illustrated cards, then a pinned world map and 24 briefs
+- Eleven illustrated cards with why-it-matters lines and source badges
+- Pinned world map (pins 1–11) and 25 briefs
 - Date-check footer listing the non-Saturday stories excluded
